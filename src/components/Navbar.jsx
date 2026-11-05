@@ -1,16 +1,55 @@
-function Navbar() {
-  return (
-    <nav className="navbar">
-      <div className="logo">
-        Azure Haven
-      </div>
+import { useState } from 'react'
 
-      <div className="nav-links">
-        <a href="#home">Home</a>
-        <a href="#rooms">Rooms</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
-        <a href="#amenities">Amenities</a>
+function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  const navLinks = [
+    { href: '#home', label: 'Home' },
+    { href: '#about', label: 'About' },
+    { href: '#rooms', label: 'Accommodation' },
+    { href: '#amenities', label: 'Activities' },
+    { href: '#dining', label: 'Dining' },
+    { href: '#gallery', label: 'Gallery' },
+    { href: '#booking', label: 'Booking' },
+    { href: '#contact', label: 'Contact' }
+  ]
+
+  function handleLinkClick() {
+    setIsMenuOpen(false)
+  }
+
+  function toggleMenu() {
+    setIsMenuOpen(!isMenuOpen)
+  }
+
+  return (
+    <nav className="navbar" role="navigation" aria-label="Main navigation">
+      <a href="#home" className="logo" onClick={handleLinkClick}>
+        Royal Rock Retreat
+      </a>
+
+      <button
+        className={`hamburger ${isMenuOpen ? 'open' : ''}`}
+        onClick={toggleMenu}
+        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={isMenuOpen}
+        type="button"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div className={`nav-links ${isMenuOpen ? 'open' : ''}`}>
+        {navLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            onClick={handleLinkClick}
+          >
+            {link.label}
+          </a>
+        ))}
       </div>
     </nav>
   )

@@ -1,3 +1,10 @@
+// Configurable contact information from environment variables
+const RESORT_NAME = import.meta.env.VITE_RESORT_NAME || 'Royal Rock Retreat'
+const RESORT_PHONE = import.meta.env.VITE_RESORT_PHONE || '+91 98446 79511'
+const RESORT_EMAIL = import.meta.env.VITE_RESORT_EMAIL || 'kumarkstejas@gmail.com'
+const RESORT_LOCATION = import.meta.env.VITE_RESORT_LOCATION || 'Magadi, Karnataka, India'
+const RESORT_MAP_URL = 'https://www.google.com/maps/place/12%C2%B056\'45.0%22N+77%C2%B015\'42.0%22E/@12.945845,77.2591025,17z/data=!3m1!4b1!4m4!3m3!8m2!3d12.945845!4d77.2616774'
+
 function Contact() {
   return (
     <section className="contact-section" id="contact">
@@ -19,7 +26,14 @@ function Contact() {
               <div className="contact-icon">⌖</div>
               <div>
                 <span>LOCATION</span>
-                <p>Azure Haven Resort, Karnataka, India</p>
+                <a
+                  href={RESORT_MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-link"
+                >
+                  {RESORT_LOCATION}
+                </a>
               </div>
             </div>
 
@@ -27,7 +41,9 @@ function Contact() {
               <div className="contact-icon">✆</div>
               <div>
                 <span>PHONE</span>
-                <p>+91 98765 43210</p>
+                <a href={`tel:${RESORT_PHONE.replace(/\s/g, '')}`} className="contact-link">
+                  {RESORT_PHONE}
+                </a>
               </div>
             </div>
 
@@ -35,7 +51,9 @@ function Contact() {
               <div className="contact-icon">✉</div>
               <div>
                 <span>EMAIL</span>
-                <p>stay@azurehavenresort.com</p>
+                <a href={`mailto:${RESORT_EMAIL}`} className="contact-link">
+                  {RESORT_EMAIL}
+                </a>
               </div>
             </div>
 
@@ -49,7 +67,7 @@ function Contact() {
 
           <p>
             From peaceful mornings to unforgettable evenings,
-            let Azure Haven be part of your next getaway.
+            let {RESORT_NAME} be part of your next getaway.
           </p>
 
           <a href="#booking" className="contact-button">

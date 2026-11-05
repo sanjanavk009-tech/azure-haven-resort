@@ -1,7 +1,7 @@
 {
-  "name": "azure-haven-resort",
+  "name": "royal-rock-retreat",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

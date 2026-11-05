@@ -1,25 +1,68 @@
 const rooms = [
   {
-    name: 'Deluxe Garden Room',
-    price: '₹8,000',
-    description: 'A comfortable room with a beautiful garden view.',
-    image:
-      'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
+    name: 'Cave Room (2 Beds)',
+    category: 'Cave Rooms',
+    capacity: 'Up to 4 guests',
+    description: 'Cave-style accommodation with two beds.',
+    image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+    quantity: 1
   },
   {
-    name: 'Private Pool Villa',
-    price: '₹12,000',
-    description: 'Relax in your own private villa with a pool.',
-    image:
-      'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80',
+    name: 'Cave Room (Single)',
+    category: 'Cave Rooms',
+    capacity: 'Up to 2 guests',
+    description: 'Cave room with single bed configuration.',
+    image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80',
+    quantity: 2
   },
   {
-    name: 'Luxury Family Suite',
-    price: '₹15,000',
-    description: 'A spacious suite designed for a comfortable family stay.',
-    image:
-      'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80',
+    name: 'Deluxe Room',
+    category: 'Deluxe',
+    capacity: 'Up to 8 guests',
+    description: 'Spacious room for large families or groups.',
+    image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
+    quantity: 1
   },
+  {
+    name: 'Normal Room (3 Guests)',
+    category: 'Normal Rooms',
+    capacity: 'Up to 3 guests',
+    description: 'Standard room suitable for small families.',
+    image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
+    quantity: 3
+  },
+  {
+    name: 'Normal Room (4 Guests)',
+    category: 'Normal Rooms',
+    capacity: 'Up to 4 guests',
+    description: 'Standard room suitable for families of four.',
+    image: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80',
+    quantity: 4
+  },
+  {
+    name: 'Private Pool Room',
+    category: 'Private Pool',
+    capacity: 'To be confirmed',
+    description: 'Room with pool access.',
+    image: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80',
+    quantity: 3
+  },
+  {
+    name: 'Thoti Mane Room',
+    category: 'Thoti Mane',
+    capacity: 'To be confirmed',
+    description: 'Traditional Thoti Mane style room.',
+    image: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80',
+    quantity: 3
+  },
+  {
+    name: 'Tent House',
+    category: 'Tent House',
+    capacity: 'To be confirmed',
+    description: 'Tent accommodation at the resort.',
+    image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80',
+    quantity: 'To be confirmed'
+  }
 ]
 
 function Rooms() {
@@ -30,11 +73,11 @@ function Rooms() {
         <p className="section-label">STAY WITH US</p>
 
         <h2>
-          Rooms & Suites
+          Accommodation
         </h2>
 
         <p>
-          Choose a comfortable space for your perfect getaway.
+          Choose from our diverse range of rooms and unique accommodations – from cave rooms to private pool villas.
         </p>
       </div>
 
@@ -51,8 +94,10 @@ function Rooms() {
 
             <div className="room-content">
 
+              <span className="room-category">{room.category}</span>
               <h3>{room.name}</h3>
-
+              <p className="room-capacity">Capacity: {room.capacity}</p>
+              <p className="room-quantity">Rooms available: {room.quantity}</p>
               <p className="room-description">
                 {room.description}
               </p>
@@ -60,13 +105,12 @@ function Rooms() {
               <div className="room-bottom">
 
                 <p className="room-price">
-                  {room.price}
-                  <span> / night</span>
+                  Enquire for pricing
                 </p>
 
-                <button className="room-button">
-                  View Room
-                </button>
+                <a href="#booking" className="room-button">
+                  Enquire Now
+                </a>
 
               </div>
 

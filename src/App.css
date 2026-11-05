@@ -33,23 +33,173 @@ body {
   font-weight: bold;
   letter-spacing: 1px;
   color: #24332b;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.logo:hover {
+  color: #b59b5b;
 }
 
 .nav-links {
   display: flex;
-  gap: 35px;
+  gap: 25px;
 }
 
 .nav-links a {
   text-decoration: none;
   color: #24332b;
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 0.5px;
   transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
-  color: #483f85;
+  color: #b59b5b;
+}
+
+/* Navbar responsive */
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 12px 5%;
+  }
+
+  .navbar .logo {
+    font-size: 20px;
+  }
+
+  /* Hamburger menu */
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #24332b;
+    transition: all 0.3s ease;
+    border-radius: 1px;
+  }
+
+  .hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+
+  .hamburger.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+
+  /* Mobile nav menu */
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    background: #ffffff;
+    border-top: 1px solid #e8e3d8;
+    padding: 15px 0;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 12px 5%;
+    font-size: 14px;
+    text-align: left;
+    border-bottom: 1px solid #f0ebe3;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-links a:last-child {
+    border-bottom: none;
+  }
+
+  .nav-links a:hover {
+    background: #f7f4ed;
+    color: #b59b5b;
+  }
+}
+
+@media (min-width: 901px) {
+  .hamburger {
+    display: none;
+  }
+}
+
+/* =========================
+   SCROLL OFFSET FOR STICKY NAVBAR
+========================= */
+
+/* Add scroll-margin-top to all sections targeted by navbar links */
+/* This prevents content from being hidden behind the sticky navbar (75px height) */
+#home,
+#about,
+#rooms,
+#amenities,
+#dining,
+#gallery,
+#booking,
+#contact,
+.hero-section,
+.about-section,
+.rooms-section,
+.amenities-section,
+.dining-section,
+.gallery-section,
+.booking-section,
+.contact-section {
+  scroll-margin-top: 85px; /* Navbar height (75px) + 10px extra spacing */
+}
+
+/* Adjust for mobile where navbar might have different layout */
+@media (max-width: 900px) {
+  #home,
+  #about,
+  #rooms,
+  #amenities,
+  #dining,
+  #gallery,
+  #booking,
+  #contact,
+  .hero-section,
+  .about-section,
+  .rooms-section,
+  .amenities-section,
+  .dining-section,
+  .gallery-section,
+  .booking-section,
+  .contact-section {
+    scroll-margin-top: 90px; /* Slightly more on mobile for better spacing */
+  }
 }
 
 /* =========================
@@ -135,7 +285,8 @@ body {
 
   .hero-section {
     min-height: 620px;
-    padding: 80px 8%;
+    padding: 100px 8% 80px;
+    padding-top: calc(80px + 75px); /* Navbar height + original padding */
   }
 
   .hero-content h1 {
@@ -147,7 +298,8 @@ body {
 
   .hero-section {
     min-height: 600px;
-    padding: 70px 8%;
+    padding: 90px 8% 70px;
+    padding-top: calc(70px + 75px); /* Navbar height + original padding */
   }
 
   .hero-content h1 {
@@ -306,9 +458,11 @@ body {
   border: 1px solid #24332b;
   background: transparent;
   color: #24332b;
+  text-decoration: none;
 
   padding: 10px 16px;
   cursor: pointer;
+  display: inline-block;
 
   transition:
     background 0.3s ease,
@@ -948,6 +1102,149 @@ body {
   background: #b59b5b;
 }
 
+/* WhatsApp Button */
+.whatsapp-button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 14px 28px;
+
+  border: none;
+  background: #25D366;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.whatsapp-button:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+}
+
+.whatsapp-icon {
+  margin-right: 8px;
+}
+
+/* Form subtitle */
+.form-subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+/* Form note */
+.form-note {
+  margin: 20px 0;
+  padding: 15px;
+  background: #f8f7f3;
+  border-left: 3px solid #b59b5b;
+}
+
+.form-note p {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Cancel button */
+.cancel-button {
+  width: 100%;
+  margin-top: 12px;
+
+  padding: 12px;
+  border: 1px solid #ddd;
+  background: transparent;
+  color: #666;
+
+  font-size: 14px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.cancel-button:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+/* Room category tag */
+.room-category {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  background: #b59b5b;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.room-capacity {
+  color: #b59b5b;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.room-quantity {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* Booking form textarea */
+.booking-field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d8d3c8;
+  background: #faf9f6;
+  color: #24332b;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.booking-field textarea:focus {
+  border-color: #b59b5b;
+  box-shadow: 0 0 0 3px rgba(181, 155, 91, 0.12);
+}
+
+/* Field error messages */
+.field-error {
+  display: block;
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Success message styling */
+.booking-message.success {
+  border-left-color: #2e7d32;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* Error message styling */
+.booking-message.error {
+  border-left-color: #d32f2f;
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+/* Submitting button state */
+.submitting {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 /* Booking responsive */
 
 @media (max-width: 900px) {
@@ -1073,6 +1370,149 @@ body {
   margin: 0;
 }
 
+/* =========================
+   DINING SECTION
+========================= */
+
+.dining-section {
+  padding: 110px 7%;
+  background: #f7f4ed;
+  color: #24332b;
+}
+
+.dining-heading {
+  max-width: 700px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.dining-heading .section-label {
+  color: #b59b5b;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.dining-heading h2 {
+  font-size: 46px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+  color: #24332b;
+}
+
+.dining-heading > p:last-child {
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.dining-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.dining-card {
+  background: white;
+  border: 1px solid #e8e3d8;
+  overflow: hidden;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dining-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(36, 51, 43, 0.12);
+}
+
+.dining-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.dining-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+.dining-card:hover .dining-image img {
+  transform: scale(1.05);
+}
+
+.dining-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+  border-radius: 50%;
+
+  font-size: 20px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dining-content {
+  padding: 28px;
+}
+
+.dining-content h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #24332b;
+}
+
+.dining-content p {
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Dining responsive */
+
+@media (max-width: 900px) {
+  .dining-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dining-heading h2 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dining-section {
+    padding: 75px 6%;
+  }
+
+  .dining-heading h2 {
+    font-size: 34px;
+  }
+
+  .dining-container {
+    grid-template-columns: 1fr;
+  }
+
+  .dining-image {
+    height: 200px;
+  }
+}
+
 /* Amenities responsive */
 
 @media (max-width: 900px) {
@@ -1139,6 +1579,13 @@ body {
   color: #666666;
   font-size: 16px;
   line-height: 1.7;
+}
+
+.gallery-note {
+  margin-top: 15px;
+  color: #999 !important;
+  font-size: 13px !important;
+  font-style: italic;
 }
 
 /* Gallery grid */
@@ -1332,6 +1779,31 @@ body {
   font-size: 14px;
 }
 
+/* Contact link styling */
+.contact-link {
+  color: #24332b;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: #b59b5b;
+}
+
+/* Footer contact links */
+.footer-contact a {
+  color: #c3cbc6;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.footer-contact a:hover {
+  color: white;
+}
+
 /* Contact CTA card */
 
 .contact-card {
@@ -1400,19 +1872,93 @@ body {
 
 @media (max-width: 600px) {
   .contact-section {
-    padding: 75px 6%;
+    padding: 75px 5%;
+  }
+
+  .contact-container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
   }
 
   .contact-content h2 {
     font-size: 36px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .contact-description {
+    max-width: 100%;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+    padding: 0 5%;
+  }
+
+  .contact-details {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .contact-item {
+    width: 100%;
+    max-width: 300px;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 0 5%;
+  }
+
+  .contact-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    margin: 0 auto;
+  }
+
+  .contact-item span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+
+  .contact-item p {
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 0 5px;
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
 
   .contact-card {
-    padding: 40px 30px;
+    padding: 35px 25px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
   }
 
   .contact-card h3 {
     font-size: 29px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+  }
+
+  .contact-card > p:not(.contact-card-label) {
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 0 5px;
+    margin-bottom: 25px;
   }
 }
 

@@ -1,14 +1,21 @@
+// Configurable contact information from environment variables
+const RESORT_NAME = import.meta.env.VITE_RESORT_NAME || 'Royal Rock Retreat'
+const RESORT_PHONE = import.meta.env.VITE_RESORT_PHONE || '+91 98446 79511'
+const RESORT_EMAIL = import.meta.env.VITE_RESORT_EMAIL || 'kumarkstejas@gmail.com'
+const RESORT_LOCATION = import.meta.env.VITE_RESORT_LOCATION || 'Magadi, Karnataka, India'
+const RESORT_MAP_URL = 'https://www.google.com/maps/place/12%C2%B056\'45.0%22N+77%C2%B015\'42.0%22E/@12.945845,77.2591025,17z/data=!3m1!4b1!4m4!3m3!8m2!3d12.945845!4d77.2616774'
+
 function Footer() {
   return (
     <footer className="footer-section">
       <div className="footer-container">
 
         <div className="footer-brand">
-          <h2>Azure Haven</h2>
+          <h2>{RESORT_NAME}</h2>
 
           <p>
-            A peaceful luxury retreat designed for
-            unforgettable stays and meaningful escapes.
+            A premium nature resort in Magadi offering unique cave rooms,
+            private pools, adventure activities, and unforgettable experiences.
           </p>
         </div>
 
@@ -16,8 +23,9 @@ function Footer() {
           <h4>EXPLORE</h4>
 
           <a href="#about">About</a>
-          <a href="#rooms">Rooms</a>
-          <a href="#amenities">Amenities</a>
+          <a href="#rooms">Accommodation</a>
+          <a href="#dining">Dining</a>
+          <a href="#amenities">Activities</a>
           <a href="#gallery">Gallery</a>
         </div>
 
@@ -31,15 +39,21 @@ function Footer() {
         <div className="footer-contact">
           <h4>CONTACT</h4>
 
-          <p>+91 98765 43210</p>
-          <p>stay@azurehavenresort.com</p>
-          <p>Karnataka, India</p>
+          <a href={`tel:${RESORT_PHONE.replace(/\s/g, '')}`}>{RESORT_PHONE}</a>
+          <a href={`mailto:${RESORT_EMAIL}`}>{RESORT_EMAIL}</a>
+          <a
+            href={RESORT_MAP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {RESORT_LOCATION}
+          </a>
         </div>
 
       </div>
 
       <div className="footer-bottom">
-        <p>© 2026 Azure Haven Resort. All rights reserved.</p>
+        <p>© 2026 {RESORT_NAME}. All rights reserved.</p>
 
         <p>Designed & developed with care.</p>
       </div>
