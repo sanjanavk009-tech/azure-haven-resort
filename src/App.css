@@ -13,6 +13,136 @@ body {
   font-family: Arial, sans-serif;
   background: #f7f4ed;
   color: #1c1e1d;
+  width: 100%;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Make all sections full width */
+.hero-section,
+.about-section,
+.rooms-section,
+.amenities-section,
+.dining-section,
+.gallery-section,
+.booking-section,
+.contact-section,
+.footer-section {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Remove auto margins from centered containers */
+.about-section,
+.rooms-heading,
+.amenities-heading,
+.dining-heading,
+.gallery-heading,
+.booking-heading,
+.contact-content {
+  text-align: center;
+}
+
+/* Reduce horizontal padding for more edge-to-edge appearance */
+.hero-section,
+.about-section,
+.rooms-section,
+.amenities-section,
+.dining-section,
+.gallery-section,
+.booking-section,
+.contact-section,
+.footer-section {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Specific section padding adjustments */
+.hero-section {
+  padding: 100px 20px;
+}
+
+.about-section {
+  padding: 100px 20px;
+}
+
+.rooms-section {
+  padding: 100px 20px;
+}
+
+.amenities-section {
+  padding: 110px 20px;
+}
+
+.dining-section {
+  padding: 110px 20px;
+}
+
+.gallery-section {
+  padding: 110px 20px;
+}
+
+.booking-section {
+  padding: 100px 20px;
+}
+
+.contact-section {
+  padding: 110px 20px;
+}
+
+.footer-section {
+  padding: 75px 20px 25px;
+}
+
+/* On larger screens, use percentage-based padding */
+@media (min-width: 768px) {
+  .hero-section,
+  .about-section,
+  .rooms-section,
+  .amenities-section,
+  .dining-section,
+  .gallery-section,
+  .booking-section,
+  .contact-section,
+  .footer-section {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+  
+  .hero-section {
+    padding: 100px 3%;
+  }
+  
+  .about-section {
+    padding: 100px 3%;
+  }
+  
+  .rooms-section {
+    padding: 100px 3%;
+  }
+  
+  .amenities-section {
+    padding: 110px 3%;
+  }
+  
+  .dining-section {
+    padding: 110px 3%;
+  }
+  
+  .gallery-section {
+    padding: 110px 3%;
+  }
+  
+  .booking-section {
+    padding: 100px 3%;
+  }
+  
+  .contact-section {
+    padding: 110px 3%;
+  }
+  
+  .footer-section {
+    padding: 75px 3% 25px;
+  }
 }
 
 .navbar {
@@ -26,6 +156,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 1000;
+  width: 100%;
 }
 
 .logo {
@@ -212,6 +343,7 @@ body {
   align-items: center;
   padding: 100px 10%;
   position: relative;
+  width: 100%;
 
   background-image:
     linear-gradient(
@@ -225,7 +357,6 @@ body {
 }
 
 .hero-content {
-  max-width: 650px;
   color: white;
 }
 
@@ -248,7 +379,6 @@ body {
 .hero-description {
   font-size: 18px;
   line-height: 1.8;
-  max-width: 520px;
   margin-bottom: 35px;
   color: #f1f1f1;
 }
@@ -334,8 +464,6 @@ body {
 }
 
 .about-section > p:last-child {
-  max-width: 650px;
-  margin: auto;
   line-height: 1.8;
   font-size: 17px;
 }
@@ -483,8 +611,6 @@ body {
 
   .rooms-container {
     grid-template-columns: 1fr;
-    max-width: 600px;
-    margin: auto;
   }
 
   .rooms-heading h2 {
@@ -525,8 +651,6 @@ body {
 
 .amenities-heading h2 {
   font-size: 42px;
-  max-width: 650px;
-  margin: 0 auto;
 }
 
 .amenities-container {
@@ -564,7 +688,6 @@ body {
 .amenity-card p {
   color: #666;
   line-height: 1.6;
-  max-width: 280px;
 }
 
 @media (max-width: 900px) {
@@ -668,9 +791,6 @@ body {
 }
 
 .contact-container {
-  max-width: 1100px;
-  margin: auto;
-
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 80px;
@@ -685,7 +805,6 @@ body {
 .contact-description {
   color: #666;
   line-height: 1.8;
-  max-width: 480px;
   margin-bottom: 40px;
 }
 
@@ -765,9 +884,6 @@ body {
 }
 
 .footer-content {
-  max-width: 1100px;
-  margin: auto;
-
   display: flex;
   justify-content: space-between;
   gap: 50px;
@@ -781,7 +897,6 @@ body {
 .footer-content p {
   color: #c8cec9;
   line-height: 1.7;
-  max-width: 400px;
 }
 
 .footer-links {
@@ -800,7 +915,6 @@ body {
 }
 
 .footer-bottom {
-  max-width: 1100px;
   margin: 50px auto 0;
   padding-top: 20px;
   border-top: 1px solid #526057;
@@ -845,8 +959,6 @@ body {
 }
 
 .booking-form {
-  max-width: 1100px;
-  margin: auto;
   background: white;
   padding: 35px;
 
@@ -957,8 +1069,6 @@ body {
 /* Main booking form */
 
 .booking-form {
-  max-width: 1100px;
-  margin: 0 auto;
   padding: 35px;
   background: #ffffff;
   border: 1px solid #e8e3d8;
@@ -1025,7 +1135,6 @@ body {
 /* Availability message */
 
 .booking-message {
-  max-width: 1100px;
   margin: 25px auto 0;
   padding: 15px 20px;
   background: white;
@@ -1061,7 +1170,6 @@ body {
 /* Customer booking form */
 
 .customer-booking-form {
-  max-width: 600px;
   margin: 35px auto 0;
   padding: 35px;
 
@@ -1289,9 +1397,8 @@ body {
 }
 
 .amenities-heading {
-  max-width: 700px;
-  margin: 0 auto 65px;
   text-align: center;
+  margin-bottom: 65px;
 }
 
 .amenities-heading .section-label {
@@ -1310,17 +1417,12 @@ body {
 }
 
 .amenities-heading > p:last-child {
-  max-width: 600px;
-  margin: 0 auto;
   color: #c8cec9;
   font-size: 16px;
   line-height: 1.8;
 }
 
 .amenities-grid {
-  max-width: 1150px;
-  margin: 0 auto;
-
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
@@ -1381,9 +1483,8 @@ body {
 }
 
 .dining-heading {
-  max-width: 700px;
-  margin: 0 auto 55px;
   text-align: center;
+  margin-bottom: 55px;
 }
 
 .dining-heading .section-label {
@@ -1408,9 +1509,6 @@ body {
 }
 
 .dining-container {
-  max-width: 1200px;
-  margin: 0 auto;
-
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
@@ -1555,9 +1653,8 @@ body {
 }
 
 .gallery-heading {
-  max-width: 700px;
-  margin: 0 auto 55px;
   text-align: center;
+  margin-bottom: 55px;
 }
 
 .gallery-heading .section-label {
@@ -1591,9 +1688,6 @@ body {
 /* Gallery grid */
 
 .gallery-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
@@ -1706,9 +1800,6 @@ body {
 }
 
 .contact-container {
-  max-width: 1150px;
-  margin: 0 auto;
-
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 80px;
@@ -1731,7 +1822,6 @@ body {
 }
 
 .contact-description {
-  max-width: 520px;
   color: #666;
   font-size: 16px;
   line-height: 1.8;
@@ -1973,9 +2063,6 @@ body {
 }
 
 .footer-container {
-  max-width: 1200px;
-  margin: 0 auto;
-
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
   gap: 50px;
@@ -1993,8 +2080,6 @@ body {
 }
 
 .footer-brand p {
-  max-width: 300px;
-
   color: #aeb8b1;
   font-size: 14px;
   line-height: 1.8;
@@ -2039,9 +2124,6 @@ body {
 }
 
 .footer-bottom {
-  max-width: 1200px;
-  margin: 0 auto;
-
   padding-top: 22px;
 
   display: flex;
