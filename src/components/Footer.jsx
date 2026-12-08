@@ -11,28 +11,25 @@ function Footer() {
       <div className="footer-container">
 
         <div className="footer-brand">
-          <h2>{RESORT_NAME}</h2>
-
-          <p>
-            A premium nature resort in Magadi offering unique cave rooms,
-            private pools, adventure activities, and unforgettable experiences.
-          </p>
+          <a href="#home" className="footer-logo">{RESORT_NAME}<span>MAGADI · KARNATAKA</span></a>
+          <p>A nature retreat in Magadi, Karnataka. Come together, slow down, and make the day your own.</p>
         </div>
 
         <div className="footer-links">
-          <h4>EXPLORE</h4>
+          <h4>DISCOVER</h4>
 
           <a href="#about">About</a>
           <a href="#rooms">Accommodation</a>
           <a href="#dining">Dining</a>
           <a href="#amenities">Activities</a>
           <a href="#gallery">Gallery</a>
+          <a href="#faq">FAQs</a>
         </div>
 
         <div className="footer-links">
-          <h4>STAY WITH US</h4>
+          <h4>PLAN A VISIT</h4>
 
-          <a href="#booking">Book Your Stay</a>
+          <a href="#booking">Send an enquiry</a>
           <a href="#contact">Contact</a>
         </div>
 
@@ -53,9 +50,8 @@ function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>© 2026 {RESORT_NAME}. All rights reserved.</p>
-
-        <p>Designed & developed with care.</p>
+        <p>© {new Date().getFullYear()} {RESORT_NAME}</p>
+        <a href="#home">Back to the beginning ↑</a>
       </div>
     </footer>
   )

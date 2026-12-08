@@ -1,58 +1,58 @@
 const activities = [
   {
-    icon: '🏊',
-    title: 'Large Swimming Pool',
-    description: 'Spacious pool perfect for swimming and relaxation'
+    icon: '01',
+    title: 'Swimming pool',
+    description: 'A swimming pool is listed among the resort facilities.'
   },
   {
-    icon: '👶',
-    title: "Children's Pool",
-    description: 'Safe and fun shallow pool for kids'
+    icon: '02',
+    title: "Children's pool",
+    description: "A children's pool is listed among the resort facilities."
   },
   {
-    icon: '💃',
+    icon: '03',
     title: 'Rain Dance',
-    description: 'Dance under the refreshing rain dance area'
+    description: 'A rain dance area is listed among the resort facilities.'
   },
   {
-    icon: '🎉',
+    icon: '04',
     title: 'Party Hall',
-    description: 'Small party hall for celebrations and gatherings'
+    description: 'A party hall is listed for celebrations and gatherings.'
   },
   {
-    icon: '🎭',
+    icon: '05',
     title: 'Convention Venue',
-    description: 'Open-stage venue for events and gatherings'
+    description: 'A convention venue is listed for events and gatherings.'
   },
   {
-    icon: '🍽️',
+    icon: '06',
     title: 'Restaurant',
-    description: 'Dining with vegetarian and non-vegetarian buffet'
+    description: 'Restaurant dining and vegetarian and non-vegetarian buffet options.'
   },
   {
-    icon: '🔔',
+    icon: '07',
     title: 'Zip Line',
-    description: 'Thrilling zip line adventure for all ages'
+    description: 'A zip line is listed among the resort activities.'
   },
   {
-    icon: '🚴',
+    icon: '08',
     title: 'Cycling',
     description: 'Enjoy cycling as part of the resort\'s recreational activities.'
   },
   {
-    icon: '🎮',
+    icon: '09',
     title: '25+ Games',
-    description: 'Indoor and outdoor games for endless fun'
+    description: 'The resort lists more than 25 indoor and outdoor games.'
   },
   {
-    icon: '🅿️',
+    icon: '10',
     title: 'Large Parking',
     description: 'Ample parking space for all guests'
   },
   {
-    icon: '🍳',
+    icon: '11',
     title: 'Buffet System',
-    description: 'Separate vegetarian and non-vegetarian buffets'
+    description: 'Separate vegetarian and non-vegetarian buffet counters are listed.'
   }
 ]
 
@@ -60,19 +60,14 @@ function Amenities() {
   return (
     <section className="amenities-section" id="amenities">
       <div className="amenities-heading">
-        <p className="section-label">THE ROYAL ROCK EXPERIENCE</p>
-
-        <h2>Activities &<br />Facilities</h2>
-
-        <p>
-          From thrilling adventure activities to relaxing poolside moments,
-          we have something for everyone at Royal Rock Retreat.
-        </p>
+        <p className="eyebrow">A LITTLE OF EVERYTHING</p>
+        <h2>Make space for <em>play.</em></h2>
+        <p>Take a dip, get moving, or bring everyone together. These are the activities and facilities currently listed by the resort.</p>
       </div>
 
       <div className="amenities-grid">
         {activities.map((activity) => (
-          <div className="amenity-card" key={activity.title}>
+          <article className="amenity-card" key={activity.title}>
             <div className="amenity-icon">
               {activity.icon}
             </div>
@@ -80,7 +75,7 @@ function Amenities() {
             <h3>{activity.title}</h3>
 
             <p>{activity.description}</p>
-          </div>
+          </article>
         ))}
       </div>
     </section>

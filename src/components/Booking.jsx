@@ -1,472 +1,327 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { API_BASE_URL } from '../lib/api'
+import { CUSTOMER_TOKEN_KEY, PENDING_BOOKING_KEY } from '../auth/customerSession'
 
-// Room options for the dropdown
 const roomOptions = [
-  'Cave Room (2 Beds) - Up to 4 guests',
-  'Cave Room (Single) - Up to 2 guests',
-  'Deluxe Room - Up to 8 guests',
+  'To be discussed',
+  'Cave Room (2 Beds)',
+  'Cave Room (Single)',
+  'Deluxe Room',
   'Normal Room (3 Guests)',
   'Normal Room (4 Guests)',
-  'Private Pool Room - Capacity to be confirmed',
+  'Private Pool Room',
   'Thoti Mane Room',
-  'Tent House'
+  'Tent House',
+  'Day visit enquiry',
+  'Event enquiry'
 ]
 
-// WhatsApp number - use env variable or fallback (format: 919844679511 without +)
+const initialEnquiry = {
+  checkIn: '',
+  checkOut: '',
+  adults: '2',
+  children: '0',
+  room: roomOptions[0],
+  enquiryType: 'Stay enquiry',
+  specialRequests: ''
+}
+
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '919844679511'
 
 function Booking() {
-  const [enquiry, setEnquiry] = useState({
-    checkIn: '',
-    checkOut: '',
-    guests: '',
-    room: roomOptions[0],
-    specialRequests: ''
-  })
-
-  const [customer, setCustomer] = useState({
-    name: '',
-    email: '',
-    phone: ''
-  })
-
+  const [enquiry, setEnquiry] = useState(initialEnquiry)
+  const [customer, setCustomer] = useState({ name: '', email: '', phone: '' })
+  const [step, setStep] = useState(1)
   const [message, setMessage] = useState('')
-  const [messageType, setMessageType] = useState('') // 'success' or 'error'
+  const [messageType, setMessageType] = useState('')
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [showForm, setShowForm] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
 
-  // Get today's date in YYYY-MM-DD format for min date
-  const today = new Date().toISOString().split('T')[0]
+  const today = new Date().toLocaleDateString('en-CA')
+  const totalGuests = Number(enquiry.adults) + Number(enquiry.children)
 
-  // Handle enquiry form changes
-  function handleChange(event) {
+  useEffect(() => {
+    function receiveSearch(event) {
+      setEnquiry((current) => ({ ...current, ...event.detail, enquiryType: 'Stay enquiry' }))
+      setErrors({})
+      setStep(1)
+    }
+    function receivePackage(event) {
+      const room = event.detail === 'Day visit enquiry' ? 'Day visit enquiry' : event.detail === 'Event enquiry' ? 'Event enquiry' : 'To be discussed'
+      setEnquiry((current) => ({ ...current, room, enquiryType: event.detail }))
+      setErrors({})
+      setStep(1)
+    }
+    function receiveRoom(event) {
+      setEnquiry((current) => ({ ...current, room: event.detail, enquiryType: 'Stay enquiry' }))
+      setErrors({})
+      setStep(1)
+    }
+    window.addEventListener('resort-availability-search', receiveSearch)
+    window.addEventListener('resort-package-select', receivePackage)
+    window.addEventListener('resort-room-select', receiveRoom)
+    return () => {
+      window.removeEventListener('resort-availability-search', receiveSearch)
+      window.removeEventListener('resort-package-select', receivePackage)
+      window.removeEventListener('resort-room-select', receiveRoom)
+    }
+  }, [])
+
+  function updateEnquiry(event) {
     const { name, value } = event.target
-    setEnquiry({
-      ...enquiry,
-      [name]: value
-    })
-    // Clear related errors when user starts typing
-    if (errors[name]) {
-      setErrors({
-        ...errors,
-        [name]: ''
-      })
-    }
-    // Reset check-out if check-in changes
-    if (name === 'checkIn' && value) {
-      setEnquiry(prev => ({
-        ...prev,
-        checkIn: value,
-        checkOut: ''
-      }))
-    }
+    setEnquiry((current) => ({ ...current, [name]: value }))
+    setErrors((current) => ({ ...current, [name]: '' }))
+    setMessage('')
   }
 
-  // Handle customer details changes
-  function handleCustomerChange(event) {
+  function updateCustomer(event) {
     const { name, value } = event.target
-    setCustomer({
-      ...customer,
-      [name]: value
-    })
-    // Clear related errors when user starts typing
-    if (errors[name]) {
-      setErrors({
-        ...errors,
-        [name]: ''
-      })
-    }
+    setCustomer((current) => ({ ...current, [name]: value }))
+    setErrors((current) => ({ ...current, [name]: '' }))
   }
 
-  // Validate the main enquiry form
-  function validateEnquiryForm() {
-    const newErrors = {}
-    const todayDate = new Date(today)
-    todayDate.setHours(0, 0, 0, 0)
-
-    // Check-in validation
-    if (!enquiry.checkIn) {
-      newErrors.checkIn = 'Please select a check-in date'
-    } else {
-      const checkInDate = new Date(enquiry.checkIn)
-      checkInDate.setHours(0, 0, 0, 0)
-      if (checkInDate < todayDate) {
-        newErrors.checkIn = 'Check-in date cannot be in the past'
-      }
-    }
-
-    // Check-out validation
-    if (!enquiry.checkOut) {
-      newErrors.checkOut = 'Please select a check-out date'
-    } else if (enquiry.checkIn) {
-      const checkInDate = new Date(enquiry.checkIn)
-      const checkOutDate = new Date(enquiry.checkOut)
-      checkInDate.setHours(0, 0, 0, 0)
-      checkOutDate.setHours(0, 0, 0, 0)
-      if (checkOutDate <= checkInDate) {
-        newErrors.checkOut = 'Check-out must be after check-in'
-      }
-    }
-
-    // Guests validation
-    if (!enquiry.guests) {
-      newErrors.guests = 'Please enter number of guests'
-    } else if (Number(enquiry.guests) < 1) {
-      newErrors.guests = 'At least 1 guest is required'
-    }
-
-    // Room validation
-    if (!enquiry.room) {
-      newErrors.room = 'Please select a room'
-    }
-
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
+  function updateEnquiryType(event) {
+    const { value } = event.target
+    setEnquiry((current) => ({
+      ...current,
+      enquiryType: value,
+      room: value === 'Day visit enquiry'
+        ? 'Day visit enquiry'
+        : value === 'Event enquiry'
+          ? 'Event enquiry'
+          : ['Day visit enquiry', 'Event enquiry'].includes(current.room)
+            ? roomOptions[0]
+            : current.room
+    }))
+    setErrors({})
+    setMessage('')
   }
 
-  // Validate the customer form
-  function validateCustomerForm() {
-    const newErrors = {}
-
-    // Name validation
-    if (!customer.name.trim()) {
-      newErrors.name = 'Please enter your name'
-    } else if (customer.name.trim().length < 2) {
-      newErrors.name = 'Name must be at least 2 characters'
+  function validateDates() {
+    const nextErrors = {}
+    if (!enquiry.checkIn) nextErrors.checkIn = 'Choose an arrival date.'
+    if (!enquiry.checkOut) nextErrors.checkOut = 'Choose a departure date.'
+    if (enquiry.checkIn && enquiry.checkOut && enquiry.checkOut <= enquiry.checkIn) {
+      nextErrors.checkOut = 'Departure must be after arrival.'
     }
-
-    // Email validation
-    if (!customer.email.trim()) {
-      newErrors.email = 'Please enter your email address'
-    } else {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-      if (!emailRegex.test(customer.email)) {
-        newErrors.email = 'Please enter a valid email address'
-      }
-    }
-
-    // Phone validation - Indian mobile numbers
-    if (!customer.phone.trim()) {
-      newErrors.phone = 'Please enter your phone number'
-    } else {
-      // Trim and normalize the phone number
-      const normalizedPhone = customer.phone.trim().replace(/\s+/g, '')
-
-      // Remove +91 prefix if present to get the 10-digit number
-      let numberPart = normalizedPhone
-      if (normalizedPhone.startsWith('+91')) {
-        numberPart = normalizedPhone.substring(3)
-      }
-
-      // Check if it's exactly 10 digits
-      if (!/^\d{10}$/.test(numberPart)) {
-        newErrors.phone = 'Please enter a valid 10-digit Indian mobile number.'
-      } else {
-        // Check if it starts with 6, 7, 8, or 9 (valid Indian mobile prefixes)
-        const firstDigit = numberPart.charAt(0)
-        if (!['6', '7', '8', '9'].includes(firstDigit)) {
-          newErrors.phone = 'Please enter a valid 10-digit Indian mobile number.'
-        }
-      }
-    }
-
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
+    if (totalGuests < 1) nextErrors.adults = 'At least one adult is required.'
+    setErrors(nextErrors)
+    return Object.keys(nextErrors).length === 0
   }
 
-  // Open the enquiry form
-  function handleStartEnquiry(event) {
+  function continueToDetails(event) {
     event.preventDefault()
     setMessage('')
-    setMessageType('')
-
-    if (!validateEnquiryForm()) {
-      return
-    }
-
-    setShowForm(true)
+    if (validateDates()) setStep(2)
   }
 
-  // Submit the enquiry
-  async function handleSubmitEnquiry(event) {
+  function beginBookingRequest() {
+    setMessage('')
+    if (!validateDates()) return
+    if (enquiry.enquiryType !== 'Stay enquiry') {
+      setMessage('Day visits and events can be sent as a public enquiry. Booking requests are for overnight stays.')
+      setMessageType('error')
+      return
+    }
+
+    sessionStorage.setItem(PENDING_BOOKING_KEY, JSON.stringify({
+      checkIn: enquiry.checkIn,
+      checkOut: enquiry.checkOut,
+      adults: Number(enquiry.adults),
+      children: Number(enquiry.children),
+      guests: totalGuests,
+      room: enquiry.room,
+      specialRequests: enquiry.specialRequests.trim()
+    }))
+
+    const destination = sessionStorage.getItem(CUSTOMER_TOKEN_KEY)
+      ? '/booking/confirm'
+      : `/login?returnTo=${encodeURIComponent('/booking/confirm')}`
+    window.location.assign(destination)
+  }
+
+  function validateCustomer() {
+    const nextErrors = {}
+    if (!customer.name.trim() || customer.name.trim().length < 2) nextErrors.name = 'Enter your name (at least 2 characters).'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email.trim())) nextErrors.email = 'Enter a valid email address.'
+    const normalizedPhone = customer.phone.trim().replace(/[\s()-]/g, '')
+    const localPhone = normalizedPhone.startsWith('+91') ? normalizedPhone.slice(3) : normalizedPhone
+    if (!/^[6-9]\d{9}$/.test(localPhone)) nextErrors.phone = 'Enter a valid 10-digit Indian mobile number.'
+    setErrors(nextErrors)
+    return Object.keys(nextErrors).length === 0
+  }
+
+  async function submitEnquiry(event) {
     event.preventDefault()
-
-    // Prevent duplicate submissions
-    if (isSubmitting) {
-      return
-    }
-
-    if (!validateCustomerForm()) {
-      return
-    }
+    if (isSubmitting || !validateCustomer()) return
 
     setIsSubmitting(true)
-    setMessage('Submitting your enquiry...')
-    setMessageType('')
+    setMessage('Sending your request…')
+    setMessageType('pending')
+    const requestNote = [
+      `Enquiry type: ${enquiry.enquiryType}`,
+      `Adults: ${enquiry.adults}`,
+      `Children: ${enquiry.children}`,
+      enquiry.specialRequests.trim()
+    ].filter(Boolean).join('\n')
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/enquiries`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            checkIn: enquiry.checkIn,
-            checkOut: enquiry.checkOut,
-            guests: Number(enquiry.guests),
-            room: enquiry.room,
-            name: customer.name.trim(),
-            email: customer.email.trim().toLowerCase(),
-            phone: customer.phone.trim(),
-            specialRequests: enquiry.specialRequests.trim()
-          })
-        }
-      )
-
-      // Check if response is valid JSON
-      let data
-      const contentType = response.headers.get('content-type')
-      if (contentType && contentType.includes('application/json')) {
-        data = await response.json()
-      } else {
-        throw new Error('Invalid server response')
-      }
-
-      if (data.success) {
-        setMessage('Your enquiry has been submitted successfully! Our team will contact you shortly.')
-        setMessageType('success')
-
-        // Reset form
-        setEnquiry({
-          checkIn: '',
-          checkOut: '',
-          guests: '',
-          room: roomOptions[0],
-          specialRequests: ''
+      const response = await fetch(`${API_BASE_URL}/api/enquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          checkIn: enquiry.checkIn,
+          checkOut: enquiry.checkOut,
+          guests: totalGuests,
+          room: enquiry.room,
+          name: customer.name.trim(),
+          email: customer.email.trim().toLowerCase(),
+          phone: customer.phone.trim(),
+          specialRequests: requestNote
         })
-        setCustomer({
-          name: '',
-          email: '',
-          phone: ''
-        })
-        setShowForm(false)
-      } else {
-        setMessage(data.message || 'Unable to submit enquiry. Please try again.')
-        setMessageType('error')
+      })
+      const contentType = response.headers.get('content-type') || ''
+      if (!contentType.includes('application/json')) {
+        throw new Error('The enquiry service did not return a valid response. Check that the backend is running and VITE_API_URL is correct.')
       }
+      const data = await response.json()
+      if (!response.ok || !data.success) throw new Error(data.message || 'Unable to send your enquiry. Please try again.')
+      setSubmitted(true)
+      setMessage('Your request has reached our team. We will contact you to confirm availability and pricing.')
+      setMessageType('success')
     } catch (error) {
-      console.error('Enquiry error:', error)
-      setMessage('Unable to submit enquiry. Please try again or contact us directly via WhatsApp.')
+      const errorMessage = error instanceof TypeError
+        ? 'We could not reach the enquiry service. Make sure the backend and MongoDB are running, or configure VITE_API_URL for your deployment.'
+        : error.message || 'Unable to submit your request. Please try again or contact us on WhatsApp.'
+      setMessage(errorMessage)
       setMessageType('error')
     } finally {
       setIsSubmitting(false)
     }
   }
 
-  // Open WhatsApp with pre-filled message including booking details
-  function handleWhatsApp() {
-    let message = `Hi Royal Rock Retreat, I'm interested in booking.`
-
-    // Always include the selected room (including default)
-    message += `\n\n📅 Booking Details:`
-    message += `\n• Room: ${enquiry.room}`
-    message += `\n• Check-in: ${enquiry.checkIn || 'Not specified'}`
-    message += `\n• Check-out: ${enquiry.checkOut || 'Not specified'}`
-    message += `\n• Guests: ${enquiry.guests || 'Not specified'}`
-
-    // Include special requests if provided
-    if (enquiry.specialRequests && enquiry.specialRequests.trim()) {
-      message += `\n\n📝 Special Requests: ${enquiry.specialRequests.trim()}`
-    }
-
-    // Add customer details if available
-    if (customer.name || customer.phone || customer.email) {
-      message += `\n\n👤 My Details:`
-      if (customer.name) message += `\n• Name: ${customer.name}`
-      if (customer.phone) message += `\n• Phone: ${customer.phone}`
-      if (customer.email) message += `\n• Email: ${customer.email}`
-    }
-
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
-    window.open(whatsappUrl, '_blank')
+  function enquireOnWhatsApp() {
+    const messageText = [
+      'Hello Royal Rock Retreat, I would like to enquire about a visit.',
+      `Enquiry: ${enquiry.enquiryType}`,
+      `Dates: ${enquiry.checkIn || 'To be discussed'} to ${enquiry.checkOut || 'To be discussed'}`,
+      `Guests: ${enquiry.adults} adults, ${enquiry.children} children`,
+      `Preferred option: ${enquiry.room}`,
+      enquiry.specialRequests.trim() && `Note: ${enquiry.specialRequests.trim()}`
+    ].filter(Boolean).join('\n')
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`, '_blank', 'noopener,noreferrer')
   }
 
   return (
     <section id="booking" className="booking-section">
-      {/* Heading */}
-      <div className="booking-heading">
-        <p className="section-label">
-          PLAN YOUR STAY
-        </p>
-        <h2>
-          Book Your Stay
-        </h2>
-        <p>
-          Submit an enquiry and our team will get back to you with availability and pricing.
-        </p>
+      <div className="booking-intro">
+        <p className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h2>Let’s plan something <em>lovely.</em></h2>
+        <p>Send a request with your preferred dates. Our team will follow up to confirm availability and pricing.</p>
+        <div className="booking-contact-line"><span>Prefer a conversation?</span><button type="button" className="text-link" onClick={enquireOnWhatsApp}>Continue on WhatsApp ↗</button></div>
       </div>
 
-      {/* Main Enquiry Form */}
-      <form className="booking-form" onSubmit={handleStartEnquiry}>
-        <div className="booking-field">
-          <label>Check-in</label>
-          <input
-            type="date"
-            name="checkIn"
-            value={enquiry.checkIn}
-            onChange={handleChange}
-            min={today}
-            required
-          />
-          {errors.checkIn && <span className="field-error">{errors.checkIn}</span>}
-        </div>
-
-        <div className="booking-field">
-          <label>Check-out</label>
-          <input
-            type="date"
-            name="checkOut"
-            value={enquiry.checkOut}
-            onChange={handleChange}
-            min={enquiry.checkIn ? new Date(new Date(enquiry.checkIn).getTime() + 86400000).toISOString().split('T')[0] : ''}
-            required
-          />
-          {errors.checkOut && <span className="field-error">{errors.checkOut}</span>}
-        </div>
-
-        <div className="booking-field">
-          <label>Number of Guests</label>
-          <input
-            type="number"
-            name="guests"
-            min="1"
-            placeholder="Enter number of guests"
-            value={enquiry.guests}
-            onChange={handleChange}
-            required
-          />
-          {errors.guests && <span className="field-error">{errors.guests}</span>}
-        </div>
-
-        <div className="booking-field">
-          <label>Preferred Accommodation</label>
-          <select
-            name="room"
-            value={enquiry.room}
-            onChange={handleChange}
-          >
-            {roomOptions.map((room) => (
-              <option key={room} value={room}>{room}</option>
-            ))}
-          </select>
-          {errors.room && <span className="field-error">{errors.room}</span>}
-        </div>
-
-        <button type="submit">
-          Continue with Enquiry
-        </button>
-      </form>
-
-      {/* Message */}
-      {message && (
-        <p className={`booking-message ${messageType}`}>{message}</p>
-      )}
-
-      {/* WhatsApp Button */}
-      <button
-        type="button"
-        className="whatsapp-button"
-        onClick={handleWhatsApp}
-      >
-        <span className="whatsapp-icon">💬</span>
-        Enquire via WhatsApp
-      </button>
-
-      {/* Customer Details Form - Shows after clicking Continue */}
-      {showForm && (
-        <div className="customer-booking-form">
-          <h3>Your Contact Details</h3>
-          <p className="form-subtitle">Please provide your contact information so we can reach you.</p>
-
-          <div className="booking-field">
-            <label>Full Name *</label>
-            <input
-              type="text"
-              name="name"
-              placeholder="Enter your full name"
-              value={customer.name}
-              onChange={handleCustomerChange}
-              required
-            />
-            {errors.name && <span className="field-error">{errors.name}</span>}
+      <div className="booking-panel">
+        {submitted ? (
+          <div className="booking-confirmation" role="status" aria-live="polite">
+            <span className="confirmation-mark" aria-hidden="true">✓</span>
+            <p className="eyebrow">REQUEST RECEIVED</p>
+            <h3>Thank you, {customer.name.split(' ')[0]}.</h3>
+            <p>{message}</p>
+            <button type="button" className="text-link" onClick={() => { setSubmitted(false); setStep(1); setMessage('') }}>Make another enquiry <span aria-hidden="true">↗</span></button>
           </div>
+        ) : (
+          <>
+            <div className="booking-panel-heading">
+              <div><p className="eyebrow">A PERSONAL ENQUIRY</p><h3>{step === 1 ? 'The details' : 'A little about you'}</h3></div>
+              <span className="booking-step">0{step} / 02</span>
+            </div>
+            <div className="booking-progress" aria-hidden="true"><span className={step === 2 ? 'complete' : ''} /></div>
 
-          <div className="booking-field">
-            <label>Email Address *</label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              value={customer.email}
-              onChange={handleCustomerChange}
-              required
-            />
-            {errors.email && <span className="field-error">{errors.email}</span>}
-          </div>
-
-          <div className="booking-field">
-            <label>Phone Number *</label>
-            <input
-              type="tel"
-              name="phone"
-              placeholder="Enter your phone number"
-              value={customer.phone}
-              onChange={handleCustomerChange}
-              required
-            />
-            {errors.phone && <span className="field-error">{errors.phone}</span>}
-          </div>
-
-          <div className="booking-field">
-            <label>Special Requests (Optional)</label>
-            <textarea
-              name="specialRequests"
-              placeholder="Any special requests or requirements..."
-              value={enquiry.specialRequests}
-              onChange={handleChange}
-              rows="3"
-            />
-          </div>
-
-          <div className="form-note">
-            <p><strong>Note:</strong> This is an enquiry only. Our team will contact you to confirm availability before any booking is finalized. No payment is required at this stage.</p>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleSubmitEnquiry}
-            disabled={isSubmitting}
-            className={isSubmitting ? 'submitting' : ''}
-          >
-            {isSubmitting ? 'Submitting...' : 'Submit Enquiry'}
-          </button>
-
-          <button
-            type="button"
-            className="cancel-button"
-            onClick={() => {
-              setShowForm(false)
-              setErrors({})
-              setMessage('')
-            }}
-          >
-            Cancel
-          </button>
-        </div>
-      )}
+            {step === 1 ? (
+              <form className="booking-form" onSubmit={continueToDetails} noValidate>
+                <div className="booking-field">
+                  <label htmlFor="booking-type">I’m enquiring about</label>
+                  <select id="booking-type" name="enquiryType" value={enquiry.enquiryType} onChange={updateEnquiryType}>
+                    <option>Stay enquiry</option>
+                    <option>Day visit enquiry</option>
+                    <option>Event enquiry</option>
+                  </select>
+                </div>
+                <div className="booking-date-row">
+                  <div className="booking-field">
+                    <label htmlFor="checkIn">Arrival</label>
+                    <input id="checkIn" type="date" name="checkIn" value={enquiry.checkIn} min={today} onChange={(event) => {
+                      updateEnquiry(event)
+                      if (event.target.value >= enquiry.checkOut) setEnquiry((current) => ({ ...current, checkOut: '' }))
+                    }} aria-invalid={Boolean(errors.checkIn)} />
+                    {errors.checkIn && <span className="field-error">{errors.checkIn}</span>}
+                  </div>
+                  <div className="booking-field">
+                    <label htmlFor="checkOut">Departure</label>
+                    <input id="checkOut" type="date" name="checkOut" value={enquiry.checkOut} min={enquiry.checkIn ? new Date(new Date(enquiry.checkIn).getTime() + 86400000).toLocaleDateString('en-CA') : today} onChange={updateEnquiry} aria-invalid={Boolean(errors.checkOut)} />
+                    {errors.checkOut && <span className="field-error">{errors.checkOut}</span>}
+                  </div>
+                </div>
+                <div className="booking-date-row guest-selectors">
+                  <div className="booking-field">
+                    <label htmlFor="adults">Adults</label>
+                    <select id="adults" name="adults" value={enquiry.adults} onChange={updateEnquiry}>{[1, 2, 3, 4, 5, 6].map((number) => <option key={number} value={number}>{number} {number === 1 ? 'adult' : 'adults'}</option>)}</select>
+                    {errors.adults && <span className="field-error">{errors.adults}</span>}
+                  </div>
+                  <div className="booking-field">
+                    <label htmlFor="children">Children</label>
+                    <select id="children" name="children" value={enquiry.children} onChange={updateEnquiry}>{[0, 1, 2, 3, 4].map((number) => <option key={number} value={number}>{number} {number === 1 ? 'child' : 'children'}</option>)}</select>
+                  </div>
+                </div>
+                <div className="booking-field">
+                  <label htmlFor="room">Preferred accommodation / visit</label>
+                  <select id="room" name="room" value={enquiry.room} onChange={updateEnquiry}>{roomOptions.map((option) => <option key={option}>{option}</option>)}</select>
+                </div>
+                <button className="button button-dark booking-submit" type="submit">Continue with a general enquiry <span aria-hidden="true">↗</span></button>
+                <div className="booking-intent-actions">
+                  <button className="button button-light booking-submit" type="button" disabled={enquiry.enquiryType !== 'Stay enquiry'} onClick={beginBookingRequest}>Continue to booking request <span aria-hidden="true">↗</span></button>
+                  <p>{enquiry.enquiryType === 'Stay enquiry' ? 'Sign in or create an account to submit an actual booking request. Availability and pricing are confirmed by the resort.' : 'Day visits and events can be sent as a public enquiry.'}</p>
+                </div>
+                {message && <p className={`booking-message ${messageType}`} role="alert">{message}</p>}
+              </form>
+            ) : (
+              <form className="booking-form" onSubmit={submitEnquiry} noValidate>
+                <div className="request-summary">
+                  <p className="eyebrow">YOUR REQUEST</p>
+                  <div><span>{enquiry.enquiryType}</span><strong>{enquiry.room}</strong></div>
+                  <div><span>Dates</span><strong>{enquiry.checkIn} → {enquiry.checkOut}</strong></div>
+                  <div><span>Guests</span><strong>{enquiry.adults} adults · {enquiry.children} {Number(enquiry.children) === 1 ? 'child' : 'children'}</strong></div>
+                  <button type="button" className="text-link" onClick={() => setStep(1)}>Edit details</button>
+                </div>
+                <div className="booking-field">
+                  <label htmlFor="customer-name">Full name</label>
+                  <input id="customer-name" type="text" name="name" autoComplete="name" value={customer.name} onChange={updateCustomer} aria-invalid={Boolean(errors.name)} />
+                  {errors.name && <span className="field-error">{errors.name}</span>}
+                </div>
+                <div className="booking-field">
+                  <label htmlFor="customer-email">Email address</label>
+                  <input id="customer-email" type="email" name="email" autoComplete="email" value={customer.email} onChange={updateCustomer} aria-invalid={Boolean(errors.email)} />
+                  {errors.email && <span className="field-error">{errors.email}</span>}
+                </div>
+                <div className="booking-field">
+                  <label htmlFor="customer-phone">Mobile number</label>
+                  <input id="customer-phone" type="tel" name="phone" autoComplete="tel" placeholder="+91" value={customer.phone} onChange={updateCustomer} aria-invalid={Boolean(errors.phone)} />
+                  {errors.phone && <span className="field-error">{errors.phone}</span>}
+                </div>
+                <div className="booking-field">
+                  <label htmlFor="special-requests">Anything else we should know? <span>(optional)</span></label>
+                  <textarea id="special-requests" name="specialRequests" rows="3" value={enquiry.specialRequests} onChange={updateEnquiry} />
+                </div>
+                <p className="booking-disclaimer">This is a request only, not a reservation. The resort will confirm availability and pricing with you.</p>
+                <button className="button button-dark booking-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending request…' : 'Send my enquiry'} <span aria-hidden="true">↗</span></button>
+                {message && <p className={`booking-message ${messageType}`} role="status">{message}</p>}
+              </form>
+            )}
+          </>
+        )}
+      </div>
     </section>
   )
 }

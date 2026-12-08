@@ -10,8 +10,8 @@
 
 ## Environment Setup
 
-### 1. Frontend (.env)
-Create a `.env` file in `azure-haven-resort/`:
+### 1. Frontend (`Frontend/.env`)
+Copy `Frontend/src/.env.example` to `Frontend/.env`. For production, set `VITE_API_URL` to the deployed backend origin:
 ```env
 VITE_API_URL=https://your-backend-url.onrender.com
 VITE_WHATSAPP_NUMBER=919999999999
@@ -21,8 +21,8 @@ VITE_RESORT_EMAIL=info@royalrockretreat.com
 VITE_RESORT_LOCATION=Magadi, Karnataka, India
 ```
 
-### 2. Backend (.env)
-Update `azure-haven-backend/.env` with production values:
+### 2. Backend (`Backend/.env`)
+Copy `Backend/.env.example` to `Backend/.env` and set your MongoDB connection string and production secrets:
 ```env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
@@ -32,6 +32,15 @@ TWILIO_ACCOUNT_SID=your_twilio_sid
 TWILIO_AUTH_TOKEN=your_twilio_token
 TWILIO_VERIFY_SERVICE_SID=your_verify_service_sid
 ```
+
+---
+
+## Local Development
+
+1. Copy `Backend/.env.example` to `Backend/.env` and set `MONGO_URI` to a reachable MongoDB database. Do not commit `.env` files.
+2. In a terminal, run `cd Backend`, `npm install`, then `npm start`.
+3. In a second terminal, run `cd Frontend` and `npm install`, then `npm run dev`.
+4. Local Vite requests to `/api` are proxied to `http://localhost:5000`. The enquiry endpoint requires both the Express service and MongoDB connection to be available.
 
 ---
 
