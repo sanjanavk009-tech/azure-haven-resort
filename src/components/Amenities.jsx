@@ -1,82 +1,81 @@
-const activities = [
+import { useLanguage } from '../i18n'
+import ResortImage from './ResortImage'
+
+const stories = [
   {
-    icon: '01',
-    title: 'Swimming pool',
-    description: 'A swimming pool is listed among the resort facilities.'
+    className: 'facility-water',
+    titleKey: 'facilities.pool',
+    descriptionKey: 'facilities.poolDescription',
+    related: [
+      { titleKey: 'facilities.childrenPool', descriptionKey: 'facilities.childrenPoolDescription' },
+      { titleKey: 'facilities.rainDance', descriptionKey: 'facilities.rainDanceDescription' }
+    ],
+    image: '/images/facilities/swimming-pool.jpg',
+    fallbackImage: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=85'
   },
   {
-    icon: '02',
-    title: "Children's pool",
-    description: "A children's pool is listed among the resort facilities."
+    className: 'facility-activities',
+    titleKey: 'facilities.zipLine',
+    descriptionKey: 'facilities.zipLineDescription',
+    related: [
+      { titleKey: 'facilities.cycling', descriptionKey: 'facilities.cyclingDescription' },
+      { titleKey: 'facilities.games', descriptionKey: 'facilities.gamesDescription' }
+    ],
+    image: '/images/facilities/activities.jpg',
+    fallbackImage: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85'
   },
   {
-    icon: '03',
-    title: 'Rain Dance',
-    description: 'A rain dance area is listed among the resort facilities.'
-  },
-  {
-    icon: '04',
-    title: 'Party Hall',
-    description: 'A party hall is listed for celebrations and gatherings.'
-  },
-  {
-    icon: '05',
-    title: 'Convention Venue',
-    description: 'A convention venue is listed for events and gatherings.'
-  },
-  {
-    icon: '06',
-    title: 'Restaurant',
-    description: 'Restaurant dining and vegetarian and non-vegetarian buffet options.'
-  },
-  {
-    icon: '07',
-    title: 'Zip Line',
-    description: 'A zip line is listed among the resort activities.'
-  },
-  {
-    icon: '08',
-    title: 'Cycling',
-    description: 'Enjoy cycling as part of the resort\'s recreational activities.'
-  },
-  {
-    icon: '09',
-    title: '25+ Games',
-    description: 'The resort lists more than 25 indoor and outdoor games.'
-  },
-  {
-    icon: '10',
-    title: 'Large Parking',
-    description: 'Ample parking space for all guests'
-  },
-  {
-    icon: '11',
-    title: 'Buffet System',
-    description: 'Separate vegetarian and non-vegetarian buffet counters are listed.'
+    className: 'facility-gatherings',
+    titleKey: 'facilities.partyHall',
+    descriptionKey: 'facilities.partyHallDescription',
+    related: [
+      { titleKey: 'facilities.convention', descriptionKey: 'facilities.conventionDescription' }
+    ],
+    image: '/images/facilities/party-hall-convention.jpg',
+    fallbackImage: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=85'
   }
 ]
 
 function Amenities() {
+  const { t } = useLanguage()
+
   return (
     <section className="amenities-section" id="amenities">
       <div className="amenities-heading">
-        <p className="eyebrow">A LITTLE OF EVERYTHING</p>
-        <h2>Make space for <em>play.</em></h2>
-        <p>Take a dip, get moving, or bring everyone together. These are the activities and facilities currently listed by the resort.</p>
+        <p className="eyebrow">{t('facilities.eyebrow')}</p>
+        <h2>{t('facilities.title')}</h2>
+        <p>{t('facilities.intro')}</p>
       </div>
 
-      <div className="amenities-grid">
-        {activities.map((activity) => (
-          <article className="amenity-card" key={activity.title}>
-            <div className="amenity-icon">
-              {activity.icon}
+      <div className="amenities-showcase">
+        {stories.map((story, index) => (
+          <article className={`facility-feature ${story.className}`} key={story.titleKey}>
+            <div className="facility-image">
+              <ResortImage src={story.image} fallbackSrc={story.fallbackImage} alt={t('facilities.imageAlt', { name: t(story.titleKey) })} loading="lazy" />
+              <span>{t('facilities.imageNotice')}</span>
             </div>
-
-            <h3>{activity.title}</h3>
-
-            <p>{activity.description}</p>
+            <div className="facility-copy">
+              <p className="eyebrow">{`0${index + 1}`}</p>
+              <h3>{t(story.titleKey)}</h3>
+              <p>{t(story.descriptionKey)}</p>
+              <ul>
+                {story.related.map((item) => (
+                  <li key={item.titleKey}>
+                    <strong>{t(item.titleKey)}</strong>
+                    <span>{t(item.descriptionKey)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
+      </div>
+      <div className="facility-parking">
+        <span aria-hidden="true">↗</span>
+        <div>
+          <h3>{t('facilities.parking')}</h3>
+          <p>{t('facilities.parkingDescription')}</p>
+        </div>
       </div>
     </section>
   )

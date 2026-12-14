@@ -3,9 +3,10 @@ import { API_BASE_URL } from '../lib/api'
 export const ADMIN_TOKEN_KEY = 'royal-rock-admin-token'
 
 export class AdminApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, code) {
     super(message)
     this.status = status
+    this.code = code
   }
 }
 
@@ -24,7 +25,7 @@ export async function adminJson(path, token, options = {}) {
   const contentType = response.headers.get('content-type') || ''
   const data = contentType.includes('application/json') ? await response.json() : null
   if (!response.ok) {
-    throw new AdminApiError(data?.message || 'The request could not be completed.', response.status)
+    throw new AdminApiError(data?.message || 'The request could not be completed.', response.status, data?.code)
   }
   if (!data) throw new AdminApiError('The API returned an unexpected response.')
   return data

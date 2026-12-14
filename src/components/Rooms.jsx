@@ -1,86 +1,93 @@
 import { useEffect, useState } from 'react'
+import { useLanguage } from '../i18n'
+import { ROOM_CAPACITIES } from '../roomCapacities'
+import ResortImage from './ResortImage'
 
 const rooms = [
   {
-    name: 'Cave Room · Two Beds',
+    nameKey: 'rooms.caveTwo.name',
+    descriptionKey: 'rooms.caveTwo.description',
     bookingName: 'Cave Room (2 Beds)',
-    category: 'CAVE ROOM',
-    capacity: 'Up to 4 guests',
-    description: 'A distinctive cave-style stay with a two-bed configuration.',
-    image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
-    secondImage: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Illustrative warm-toned guest room with a large bed'
+    categoryKey: 'rooms.category.cave',
+    image: '/images/rooms/cave-room-two-beds.jpg',
+    imageFallback: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+    secondImage: '/images/rooms/cave-room-two-beds-detail.jpg',
+    secondImageFallback: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85'
   },
   {
-    name: 'Private Pool Room',
+    nameKey: 'rooms.privatePool.name',
+    descriptionKey: 'rooms.privatePool.description',
     bookingName: 'Private Pool Room',
-    category: 'PRIVATE POOL',
-    description: 'A private-pool room is listed among the resort’s accommodation options. Ask the team for current details.',
-    image: 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=1200&q=85',
-    secondImage: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Illustrative private pool beside a resort building'
+    categoryKey: 'rooms.category.privatePool',
+    image: '/images/rooms/private-pool-room.jpg',
+    imageFallback: 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=1200&q=85',
+    secondImage: '/images/rooms/private-pool-room-detail.jpg',
+    secondImageFallback: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=85'
   },
   {
-    name: 'Deluxe Room',
+    nameKey: 'rooms.deluxe.name',
+    descriptionKey: 'rooms.deluxe.description',
     bookingName: 'Deluxe Room',
-    category: 'DELUXE',
-    capacity: 'Up to 8 guests',
-    description: 'A spacious accommodation option listed for larger families and groups.',
-    image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
-    secondImage: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Illustrative guest room with soft natural light'
+    categoryKey: 'rooms.category.deluxe',
+    image: '/images/rooms/deluxe-room.jpg',
+    imageFallback: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+    secondImage: '/images/rooms/deluxe-room-detail.jpg',
+    secondImageFallback: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=85'
   },
   {
-    name: 'Cave Room · Single',
+    nameKey: 'rooms.caveSingle.name',
+    descriptionKey: 'rooms.caveSingle.description',
     bookingName: 'Cave Room (Single)',
-    category: 'CAVE ROOM',
-    capacity: 'Up to 2 guests',
-    description: 'A cave-style room with a single-bed configuration.',
-    image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=85',
-    secondImage: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Illustrative guest room with a view toward greenery'
+    categoryKey: 'rooms.category.cave',
+    image: '/images/rooms/cave-room-single.jpg',
+    imageFallback: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=85',
+    secondImage: '/images/rooms/cave-room-single-detail.jpg',
+    secondImageFallback: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=85'
   },
   {
-    name: 'Normal Room · Three Guests',
+    nameKey: 'rooms.normalThree.name',
+    descriptionKey: 'rooms.normalThree.description',
     bookingName: 'Normal Room (3 Guests)',
-    category: 'ROOMS',
-    capacity: 'Up to 3 guests',
-    description: 'A room option listed for up to three guests.',
-    image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85',
-    secondImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Illustrative neutral-toned bedroom'
+    categoryKey: 'rooms.category.rooms',
+    image: '/images/rooms/normal-room-three-guests.jpg',
+    imageFallback: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85',
+    secondImage: '/images/rooms/normal-room-three-guests-detail.jpg',
+    secondImageFallback: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85'
   },
   {
-    name: 'Normal Room · Four Guests',
+    nameKey: 'rooms.normalFour.name',
+    descriptionKey: 'rooms.normalFour.description',
     bookingName: 'Normal Room (4 Guests)',
-    category: 'ROOMS',
-    capacity: 'Up to 4 guests',
-    description: 'A room option listed for up to four guests.',
-    image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
-    secondImage: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Illustrative guest room with soft natural light'
+    categoryKey: 'rooms.category.rooms',
+    image: '/images/rooms/normal-room-four-guests.jpg',
+    imageFallback: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+    secondImage: '/images/rooms/normal-room-four-guests-detail.jpg',
+    secondImageFallback: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=85'
   },
   {
-    name: 'Thoti Mane Room',
+    nameKey: 'rooms.thotiMane.name',
+    descriptionKey: 'rooms.thotiMane.description',
     bookingName: 'Thoti Mane Room',
-    category: 'THOTI MANE',
-    description: 'A traditional Thoti Mane-style room is listed. Contact the resort for current details.',
-    image: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
-    secondImage: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Illustrative traditional-style accommodation'
+    categoryKey: 'rooms.category.thotiMane',
+    image: '/images/rooms/thoti-mane-room.jpg',
+    imageFallback: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
+    secondImage: '/images/rooms/thoti-mane-room-detail.jpg',
+    secondImageFallback: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85'
   },
   {
-    name: 'Tent House',
+    nameKey: 'rooms.tentHouse.name',
+    descriptionKey: 'rooms.tentHouse.description',
     bookingName: 'Tent House',
-    category: 'TENT HOUSE',
-    description: 'Tent house accommodation is listed. Contact the resort for current configurations.',
-    image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=85',
-    secondImage: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Illustrative tent accommodation in a natural setting'
+    categoryKey: 'rooms.category.tentHouse',
+    image: '/images/rooms/tent-house.jpg',
+    imageFallback: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=85',
+    secondImage: '/images/rooms/tent-house-detail.jpg',
+    secondImageFallback: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85'
   }
 ]
 
 function Rooms() {
+  const { t } = useLanguage()
   const [activeRoom, setActiveRoom] = useState(null)
 
   useEffect(() => {
@@ -98,50 +105,55 @@ function Rooms() {
     document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const activeRoomCapacity = activeRoom ? ROOM_CAPACITIES[activeRoom.bookingName] : null
+
   return (
     <section id="rooms" className="rooms-section">
       <div className="section-heading rooms-heading">
-        <p className="eyebrow">A PLACE TO CALL YOUR OWN</p>
-        <h2>Stay a little <em>differently.</em></h2>
-        <p>From cave-style rooms to a tent house, discover a stay that suits the shape of your visit.</p>
+      <p className="eyebrow">{t('rooms.eyebrow')}</p>
+      <h2>{t('rooms.title')}</h2>
+      <p>{t('rooms.intro')}</p>
       </div>
       <div className="rooms-container">
-        {rooms.map((room, index) => (
-          <article className={`room-card room-card-${index + 1}`} key={room.name}>
-            <button type="button" className="room-image-button" onClick={() => setActiveRoom(room)} aria-label={`View details for ${room.name}`}>
-              <img src={room.image} alt={room.alt} loading="lazy" />
-              <span className="room-category">{room.category}</span>
-              <span className="room-view-mark" aria-hidden="true">↗</span>
-            </button>
-            <div className="room-content">
-              <h3>{room.name}</h3>
-              {room.capacity && <p className="room-capacity">{room.capacity}</p>}
-              <p className="room-description">{room.description}</p>
-              <div className="room-bottom">
-                <span className="room-price">Rates on enquiry</span>
-                <button type="button" className="text-link" onClick={() => setActiveRoom(room)}>View details <span aria-hidden="true">↗</span></button>
+        {rooms.map((room, index) => {
+          const capacity = ROOM_CAPACITIES[room.bookingName]
+          return (
+            <article className={`room-card room-card-${index + 1}`} key={room.bookingName}>
+              <button type="button" className="room-image-button" onClick={() => setActiveRoom(room)} aria-label={t('rooms.detailsLabel', { name: t(room.nameKey) })}>
+                <ResortImage src={room.image} fallbackSrc={room.imageFallback} alt={t('rooms.illustrativeAlt', { name: t(room.nameKey) })} loading="lazy" />
+                <span className="room-category">{t(room.categoryKey)}</span>
+                <span className="room-view-mark" aria-hidden="true">↗</span>
+              </button>
+              <div className="room-content">
+                <h3>{t(room.nameKey)}</h3>
+                {Number.isInteger(capacity) && <p className="room-capacity">{t('rooms.capacity', { count: capacity })}</p>}
+                <p className="room-description">{t(room.descriptionKey)}</p>
+                <div className="room-bottom">
+                  <span className="room-price">{t('rooms.rates')}</span>
+                  <button type="button" className="text-link" onClick={() => setActiveRoom(room)}>{t('rooms.viewDetails')} <span aria-hidden="true">↗</span></button>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          )
+        })}
       </div>
-      <p className="rooms-note">Photography is illustrative, not a depiction of the resort. Please confirm room features, capacity, and current rates with the team.</p>
+      <p className="rooms-note">{t('rooms.note')}</p>
 
       {activeRoom && (
         <div className="room-modal-backdrop" onClick={() => setActiveRoom(null)}>
           <section className="room-modal" role="dialog" aria-modal="true" aria-labelledby="room-modal-title" onClick={(event) => event.stopPropagation()}>
-            <button type="button" className="room-modal-close" onClick={() => setActiveRoom(null)} aria-label="Close room details">×</button>
+            <button type="button" className="room-modal-close" onClick={() => setActiveRoom(null)} aria-label={t('rooms.closeDetails')}>×</button>
             <div className="room-modal-gallery">
-              <img src={activeRoom.image} alt={activeRoom.alt} />
-              <img src={activeRoom.secondImage} alt={`Illustrative view of ${activeRoom.name}`} />
+              <ResortImage src={activeRoom.image} fallbackSrc={activeRoom.imageFallback} alt={t('rooms.illustrativeAlt', { name: t(activeRoom.nameKey) })} />
+              <ResortImage src={activeRoom.secondImage} fallbackSrc={activeRoom.secondImageFallback} alt={t('rooms.illustrativeAlt', { name: t(activeRoom.nameKey) })} />
             </div>
             <div className="room-modal-copy">
-              <p className="eyebrow">{activeRoom.category}</p>
-              <h2 id="room-modal-title">{activeRoom.name}</h2>
-              {activeRoom.capacity && <p className="room-capacity">{activeRoom.capacity}</p>}
-              <p>{activeRoom.description}</p>
-              <p className="room-modal-note">Room details and rates are confirmed directly by the resort.</p>
-              <button type="button" className="button button-dark" onClick={() => enquire(activeRoom)}>Enquire about this stay <span aria-hidden="true">↗</span></button>
+              <p className="eyebrow">{t(activeRoom.categoryKey)}</p>
+              <h2 id="room-modal-title">{t(activeRoom.nameKey)}</h2>
+              {Number.isInteger(activeRoomCapacity) && <p className="room-capacity">{t('rooms.capacity', { count: activeRoomCapacity })}</p>}
+              <p>{t(activeRoom.descriptionKey)}</p>
+              <p className="room-modal-note">{t('rooms.modalNote')}</p>
+              <button type="button" className="button button-dark" onClick={() => enquire(activeRoom)}>{t('rooms.enquire')} <span aria-hidden="true">↗</span></button>
             </div>
           </section>
         </div>

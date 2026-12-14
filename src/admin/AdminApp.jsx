@@ -94,12 +94,12 @@ function AdminApp() {
         </aside>
         <section className="admin-login-main">
           <form className="admin-login-form" onSubmit={handleLogin}>
-            <p className="admin-overline">STAFF ACCESS</p><h2>Administrator sign in</h2><p className="admin-form-intro">Use the same email and password as your resort account.</p>
+            <p className="admin-overline">STAFF ACCESS</p><h2>Administrator sign in</h2>            <p className="admin-form-intro">Use the email and password provisioned for administrator access.</p>
             <label htmlFor="admin-email">Email address</label><input id="admin-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
             <label htmlFor="admin-password">Password</label><input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
             {authError && <p className="admin-form-error" role="alert">{authError}</p>}
             <button type="submit" className="admin-primary-button" disabled={isSubmitting}>{isSubmitting ? <><LoaderCircle size={16} className="admin-spinner" /> Verifying access…</> : <>Sign in <ChevronRight size={16} /></>}</button>
-            <p className="admin-register-prompt">Need an account? <a href="/admin/register">Register here</a></p>
+            <p className="admin-register-prompt">Administrator accounts are provisioned by an authorized operator. Self-registration is disabled.</p>
             <a className="admin-back-link" href="/">← Back to the resort website</a>
           </form>
         </section>
