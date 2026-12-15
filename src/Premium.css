@@ -436,7 +436,8 @@
   align-self: start;
   position: sticky;
   top: 112px;
-  min-height: 515px;
+  min-height: 0;
+  aspect-ratio: 1.045;
 }
 
 .story-image::before {
@@ -454,7 +455,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 515px;
+  height: 100%;
   object-fit: cover;
   transition: clip-path .9s cubic-bezier(.2, .7, .2, 1);
 }
@@ -1449,7 +1450,7 @@
 .gallery-grid {
   display: grid;
   max-width: 1410px;
-  grid-auto-rows: 230px;
+  grid-auto-rows: clamp(160px, 16vw, 230px);
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 0 auto;
@@ -1950,6 +1951,10 @@
     grid-column: span 2;
   }
 
+  .gallery-item.gallery-tall {
+    grid-row: span 1;
+  }
+
   .amenities-showcase {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1962,6 +1967,12 @@
   .faq-section {
     padding-right: 8%;
     padding-left: 8%;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1150px) {
+  .hero-section {
+    background-size: 100% auto, 100% auto;
   }
 }
 
