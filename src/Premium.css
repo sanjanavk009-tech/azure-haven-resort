@@ -1972,7 +1972,8 @@
 
 @media (min-width: 761px) and (max-width: 1150px) {
   .hero-section {
-    background-size: 100% auto, 100% auto;
+    min-height: min(calc(100svh - 86px), 66vw);
+    padding-bottom: 166px;
   }
 }
 
@@ -2029,7 +2030,8 @@
     display: block;
     min-height: 0;
     padding: 78px 7% 26px;
-    background-position: 58% calc(50% + var(--hero-parallax, 0px)), 58% calc(50% + var(--hero-parallax, 0px));
+    background-position: center top, center top;
+    background-size: 100% auto, 100% auto;
   }
 
   .hero-inner {
